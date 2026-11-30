@@ -1,0 +1,72 @@
+[hidden] { display: none !important; }
+
+.module {
+  width: min(100%, 74rem);
+  margin-inline: auto;
+}
+
+.module h1 {
+  font-size: clamp(2.6rem, 8vw, 5.5rem);
+  overflow-wrap: anywhere;
+}
+
+.play-catalog { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 24rem)); }
+.catalog-mascot, .mascot { display: block; height: auto; max-width: 100%; }
+.mascot { margin-inline: auto; }
+
+.text-link { text-decoration: underline; text-underline-offset: .22em; }
+form { display: grid; gap: .75rem; }
+label { font-weight: 700; }
+
+select, textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  color: inherit;
+  font: inherit;
+  background: #111023;
+  border: 1px solid #8975ad;
+  border-radius: .75rem;
+  padding: .65rem .8rem;
+}
+
+textarea { resize: vertical; }
+select:focus-visible, textarea:focus-visible, .transcript:focus-visible {
+  outline: 3px solid #69d5ff;
+  outline-offset: 3px;
+}
+
+.secondary {
+  color: #f5f5fa;
+  border: 1px solid #8975ad;
+  background: #242039;
+}
+
+.chat { max-width: 52rem; }
+.transcript { max-height: 20rem; overflow: auto; }
+.transcript ol { list-style: none; padding: 0; }
+.transcript li {
+  background: #251d3e;
+  padding: .75rem;
+  border-radius: .75rem;
+  margin-block: .5rem;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.actions { display: flex; flex-wrap: wrap; gap: .65rem; }
+button:disabled { opacity: .65; cursor: default; }
+#chat-status { margin-bottom: 0; }
+
+#chat-controls { display: grid; gap: .75rem; margin: 0; padding: 0; border: 0; min-inline-size: 0; }
+
+.skip-link { position: absolute; top: .75rem; left: .75rem; z-index: 4; padding: .75rem; background: #c7a6ff; color: #120b24; transform: translateY(-180%); }
+.skip-link:focus { transform: none; }
+nav [aria-current='page'] { text-decoration: underline; text-underline-offset: .25em; }
+nav { min-width: 0; }
+dt { font-weight: 700; margin-top: 1rem; }
+dd { margin-inline-start: 0; margin-block-start: .25rem; }
+#manual-share { margin-top: 1rem; }
+
+.cards .commercial-direct { display: flex; }
+.module .actions { align-items: center; }

@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://www.pzbtecnologia.com.br/</loc>
-  </url>
+  <url><loc>https://www.pzbtecnologia.com.br/</loc></url>
+  <url><loc>https://www.pzbtecnologia.com.br/play/</loc></url>
+  <url><loc>https://www.pzbtecnologia.com.br/play/latedog.html</loc></url>
+  <url><loc>https://www.pzbtecnologia.com.br/solucoes/smart.html</loc></url>
+  <url><loc>https://www.pzbtecnologia.com.br/solucoes/plus.html</loc></url>
+  <url><loc>https://www.pzbtecnologia.com.br/solucoes/demonstracoes.html</loc></url>
+  <url><loc>https://www.pzbtecnologia.com.br/solucoes/privacidade.html</loc></url>
+  <url><loc>https://www.pzbtecnologia.com.br/atendimento/</loc></url>
 </urlset>

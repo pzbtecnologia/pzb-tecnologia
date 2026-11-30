@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://www.pzbtecnologia.com.br/play/latedog.html">
+  <meta property="og:url" content="https://www.pzbtecnologia.com.br/play/latedog.html">
+  <meta name="theme-color" content="#131524">
+  <meta name="description" content="Escolha uma situação e ouça o latido do LateDog, primeira experiência do Pzb Play.">
+  <title>LateDog | Pzb Play</title>
+  <style>
+:root {
+  color-scheme: dark;
+  font-family: system-ui, sans-serif;
+  background: #0e0d17;
+  color: #f8f7fd;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: clamp(8px, 3vw, 32px);
+  background: radial-gradient(ellipse at top, #292042 0%, #0e0d17 65%);
+}
+.player {
+  max-width: 640px;
+  margin: auto;
+  padding: clamp(12px, 3vw, 24px);
+  border: 1px solid #38304c;
+  border-radius: 24px;
+  background: #141322;
+  box-shadow: 0 20px 70px #08061070;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+header > span, footer { color: #c9c2d7; font-size: .85rem; }
+h1 { font-size: clamp(26px, 6vw, 38px); letter-spacing: -.06em; margin: 0; }
+h1 span { color: #ffcb72; }
+h1 span:first-child { font-size: .6em; }
+.portrait {
+  overflow: hidden;
+  border: 1px solid #a267be;
+  border-radius: 16px;
+  background: #762d91;
+}
+.portrait img { display: block; width: 100%; height: auto; aspect-ratio: 2.65; object-fit: cover; }
+.wave {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(2px, .55vw, 4px);
+  height: 38px;
+  margin-top: 8px;
+}
+.wave span { width: 3px; height: calc(var(--bar) * .8); border-radius: 4px; background: #ffcb72; }
+.wave span:nth-child(n+21) { background: #ad94ff; }
+.wave.playing span { animation: pulse .32s ease-in-out infinite alternate; animation-delay: var(--delay); }
+@keyframes pulse { to { transform: scaleY(.34); } }
+@media (prefers-reduced-motion: reduce) { .wave.playing span { animation: none; } }
+h2 { text-align: center; font-size: clamp(18px, 4vw, 25px); margin: 5px 0 12px; }
+#status { text-align: center; color: #e1d4ff; font-size: .88rem; margin: 0 0 8px; min-height: 1.3em; }
+.scenarios, .actions { display: grid; gap: 8px; }
+.scenarios { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.scenarios button:last-child { grid-column: 1 / -1; }
+.actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+label { font-weight: 650; font-size: .9rem; }
+input, button { font: inherit; min-height: 44px; }
+input { width: 100%; padding: 8px 12px; border: 1px solid #58536c; border-radius: 10px; background: #1e2033; color: inherit; }
+button { cursor: pointer; border: 1px solid #504661; border-radius: 13px; padding: 8px 5px; color: inherit; background: #242033; }
+button:disabled { opacity: .55; cursor: default; }
+.scenarios button { background: #ffcb72; color: #231708; border-color: transparent; font-weight: 750; }
+.scenarios button:hover { background: #ffda99; }
+.scenarios button:active { background: #f4b64d; }
+.actions button { font-size: clamp(.82rem, 3.5vw, .95rem); }
+.actions button:hover:not(:disabled) { border-color: #ad94ff; }
+#share-box { margin-top: 12px; }
+#share-status { text-align: center; font-size: .9rem; }
+#share-status:empty { display: none; }
+footer { text-align: center; margin-top: 12px; }
+:focus-visible { outline: 3px solid #bd9cff; outline-offset: 3px; }
+@media (min-width: 560px) { .portrait img { aspect-ratio: 2.15; } }
+
+</style>
+
+</head>
+<body>
+  <main class="player">
+    <header><h1><span aria-hidden="true">🐾</span> LateDog<span class="dot">.</span></h1><span>by Pzb Play</span></header>
+    <div class="portrait"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMjUwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9Ik1hc2NvdGUgTGF0ZURvZyI+CiAgICAgICAgICAgICAgPGRlZnM+CiAgICAgICAgICAgICAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImZ1ciI+CiAgICAgICAgICAgICAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiNmZmYxY2UiLz4KICAgICAgICAgICAgICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZDk5YjU5Ii8+CiAgICAgICAgICAgICAgICA8L3JhZGlhbEdyYWRpZW50PgogICAgICAgICAgICAgIDwvZGVmcz4KICAgICAgICAgICAgICA8ZWxsaXBzZSBjeD0iMTYwIiBjeT0iMjI4IiByeD0iMTAwIiByeT0iMTIiIGZpbGw9IiMxODBiMzciIG9wYWNpdHk9Ii40Ii8+CiAgICAgICAgICAgICAgPHBhdGggZD0iTTk1IDQ1UTIwIDEyIDMwIDExMlQ4NiAxNzVMMTIwIDc1TTIyNSA0NVEzMDAgMTIgMjkwIDExMlQyMzQgMTc1TDIwMCA3NSIgZmlsbD0iIzkyNTIyZiIvPgogICAgICAgICAgICAgIDxlbGxpcHNlIGN4PSIxNjAiIGN5PSIxMjAiIHJ4PSIxMDAiIHJ5PSI5OSIgZmlsbD0idXJsKCNmdXIpIi8+CiAgICAgICAgICAgICAgPGVsbGlwc2UgY3g9IjExOSIgY3k9Ijk5IiByeD0iMjciIHJ5PSIzMiIgZmlsbD0id2hpdGUiLz4KICAgICAgICAgICAgICA8ZWxsaXBzZSBjeD0iMjAxIiBjeT0iOTkiIHJ4PSIyNyIgcnk9IjMyIiBmaWxsPSJ3aGl0ZSIvPgogICAgICAgICAgICAgIDxnIGZpbGw9IiMyNTFhMjkiPgogICAgICAgICAgICAgICAgPGNpcmNsZSBjeD0iMTI2IiBjeT0iMTA1IiByPSIxNSIvPgogICAgICAgICAgICAgICAgPGNpcmNsZSBjeD0iMTk0IiBjeT0iMTA1IiByPSIxNSIvPgogICAgICAgICAgICAgIDwvZz4KICAgICAgICAgICAgICA8ZyBmaWxsPSJ3aGl0ZSI+CiAgICAgICAgICAgICAgICA8Y2lyY2xlIGN4PSIxMzEiIGN5PSI5OSIgcj0iNSIvPgogICAgICAgICAgICAgICAgPGNpcmNsZSBjeD0iMTk5IiBjeT0iOTkiIHI9IjUiLz4KICAgICAgICAgICAgICA8L2c+CiAgICAgICAgICAgICAgPGVsbGlwc2UgY3g9IjE2MCIgY3k9IjE1NiIgcng9IjU5IiByeT0iNDMiIGZpbGw9IiNmZmYwZDciLz4KICAgICAgICAgICAgICA8cGF0aCBkPSJNMTI4IDE3NFExNjAgMjI0IDE5MiAxNzQiIGZpbGw9IiMzODIwMmMiLz4KICAgICAgICAgICAgICA8cGF0aCBkPSJNMTQ1IDE4N1ExNjAgMTc4IDE3NSAxODdWMjA3UTE2MCAyMjUgMTQ1IDIwN1oiIGZpbGw9IiNmZjcxOWMiLz4KICAgICAgICAgICAgICA8ZWxsaXBzZSBjeD0iMTYwIiBjeT0iMTQ1IiByeD0iMjQiIHJ5PSIxNiIgZmlsbD0iIzMwMjMyYyIvPgogICAgICAgICAgICA8L3N2Zz4K" alt="Mascote LateDog" width="1200" height="675"></div>
+    <div class="wave" aria-hidden="true"></div>
+    <h2 id="situacoes-titulo">Toque para ouvir um latido</h2>
+    <div class="scenarios" role="group" aria-labelledby="situacoes-titulo">
+      <button type="button" data-scenario="petisco">Hora do petisco</button>
+      <button type="button" data-scenario="passeio">Hora do passeio</button>
+      <button type="button" data-scenario="brincadeira">Hora de brincar</button>
+      <button type="button" data-scenario="descanso">Hora de descansar</button>
+      <button type="button" data-scenario="visita">Chegou visita</button>
+    </div>
+    <p id="status" role="status"></p>
+    <div class="actions">
+      <button type="button" id="repetir" disabled>Repetir</button>
+      <button type="button" id="compartilhar">Compartilhar</button>
+    </div>
+    <div id="share-box" hidden>
+      <label for="share-url">Link da página do LateDog</label>
+      <input id="share-url" type="url" readonly>
+    </div>
+    <p id="share-status" role="status"></p>
+    <footer>Simulador de latidos para entretenimento.</footer>
+  </main>
+<script>
+'use strict';
+
+const sounds = {
+  petisco: [[0, .19, 245], [.25, .21, 270]],
+  passeio: [[0, .21, 202], [.27, .19, 234], [.5, .24, 255]],
+  brincadeira: [[0, .15, 290], [.21, .16, 320], [.43, .22, 278]],
+  descanso: [[0, .29, 145]],
+  visita: [[0, .29, 168], [.36, .3, 154]],
+};
+
+const scenarios = document.querySelectorAll('[data-scenario]');
+const repeat = document.querySelector('#repetir');
+const wave = document.querySelector('.wave');
+const status = document.querySelector('#status');
+const shareStatus = document.querySelector('#share-status');
+const shareBox = document.querySelector('#share-box');
+const shareUrl = document.querySelector('#share-url');
+const buffers = new Map();
+let audio;
+let source;
+let last;
+let playbackRequest = 0;
+let shareRequest = 0;
+
+for (let i = 0; i < 40; i++) {
+  const bar = document.createElement('span');
+  bar.style.setProperty('--bar', `${8 + (i * 17 % 33)}px`);
+  bar.style.setProperty('--delay', `${-(i % 8) * 40}ms`);
+  wave.append(bar);
+}
+
+function makeSound(key) {
+  const rate = audio.sampleRate;
+  const notes = sounds[key];
+  const buffer = audio.createBuffer(1, Math.ceil((notes.at(-1)[0] + notes.at(-1)[1] + .07) * rate), rate);
+  const samples = buffer.getChannelData(0);
+  for (const [offset, duration, pitch] of notes) {
+    let phase = 0;
+    let seed = 143721;
+    let lowNoise = 0;
+    for (let i = 0; i < Math.floor(duration * rate); i++) {
+      const t = i / rate;
+      const progress = t / duration;
+      const envelope = Math.min(1, t / .012) * (1 - progress) ** 1.55;
+      phase += 2 * Math.PI * pitch * (1 + .34 * Math.sin(progress * Math.PI) - .47 * progress) / rate;
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      const noise = seed / 2147483648 - 1;
+      lowNoise += .12 * (noise - lowNoise);
+      const voice = .54 * Math.sin(phase) + .24 * Math.sin(phase * 2) + .14 * Math.sin(phase * 3);
+      samples[Math.floor(offset * rate) + i] = envelope * (voice * (.86 + .14 * Math.sin(t * 180)) + .44 * lowNoise) * .57;
+    }
+  }
+  return buffer;
+}
+
+function stop() {
+  if (source) {
+    source.onended = null;
+    source.stop();
+    source.disconnect();
+    source = null;
+  }
+  wave.classList.remove('playing');
+}
+
+async function play(choice) {
+  const request = ++playbackRequest;
+  stop();
+  try {
+    const AudioEngine = window.AudioContext || window.webkitAudioContext;
+    audio ??= new AudioEngine();
+    if (audio.state !== 'running') await audio.resume();
+    if (request !== playbackRequest) return;
+    if (!buffers.has(choice.key)) buffers.set(choice.key, makeSound(choice.key));
+    const next = audio.createBufferSource();
+    next.buffer = buffers.get(choice.key);
+    next.connect(audio.destination);
+    next.onended = () => {
+      next.disconnect();
+      source = null;
+      wave.classList.remove('playing');
+    };
+    next.start();
+    source = next;
+    last = choice;
+    repeat.disabled = false;
+    status.textContent = 'Latido: ' + choice.label;
+    wave.classList.add('playing');
+  } catch {
+    if (request === playbackRequest) status.textContent = 'Não foi possível tocar o áudio. Tente novamente.';
+  }
+}
+
+for (const button of scenarios) {
+  button.addEventListener('click', () => {
+    void play({ key: button.dataset.scenario, label: button.textContent });
+  });
+}
+repeat.addEventListener('click', () => {
+  if (last) void play(last);
+});
+document.querySelector('#compartilhar').addEventListener('click', async () => {
+  const request = ++shareRequest;
+  shareStatus.textContent = '';
+  shareBox.hidden = true;
+  const url = 'https://www.pzbtecnologia.com.br/play/latedog.html';
+  try {
+    if (navigator.share) {
+      await navigator.share({ title: 'LateDog | Pzb Play', url });
+      return;
+    }
+  } catch (error) {
+    if (request !== shareRequest || error.name === 'AbortError') return;
+  }
+  try {
+    await navigator.clipboard.writeText(url);
+    if (request === shareRequest) shareStatus.textContent = 'Link do LateDog copiado.';
+  } catch {
+    if (request !== shareRequest) return;
+    shareBox.hidden = false;
+    shareUrl.value = url;
+    shareUrl.select();
+  }
+});
+
+</script>
+</body>
+</html>
