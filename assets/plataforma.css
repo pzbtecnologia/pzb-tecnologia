@@ -106,3 +106,23 @@ dd { margin-inline-start: 0; margin-block-start: .25rem; }
   border-radius: 16px;
   background: #1d1930;
 }
+
+.solution-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.solution-card .solution-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  min-height: 48px;
+  width: 100%;
+  margin-top: auto;
+  text-decoration: none;
+}
+
+.solution-card p {
+  margin-bottom: 1.5rem;
+}
