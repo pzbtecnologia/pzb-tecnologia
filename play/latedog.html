@@ -24,7 +24,7 @@ body {
   background: radial-gradient(ellipse at top, #292042 0%, #0e0d17 65%);
 }
 .player {
-  max-width: 640px;
+  max-width: 68rem;
   margin: auto;
   padding: clamp(12px, 3vw, 24px);
   border: 1px solid #38304c;
@@ -49,7 +49,7 @@ h1 span:first-child { font-size: .6em; }
   border-radius: 16px;
   background: #762d91;
 }
-.portrait img { display: block; width: 100%; height: auto; aspect-ratio: 2.65; object-fit: cover; }
+.portrait img { display: block; width: 100%; height: auto; aspect-ratio: 16/9; max-height: 28rem; object-fit: cover; }
 .wave {
   display: flex;
   align-items: center;
@@ -84,7 +84,7 @@ button:disabled { opacity: .55; cursor: default; }
 #share-status:empty { display: none; }
 footer { text-align: center; margin-top: 12px; }
 :focus-visible { outline: 3px solid #bd9cff; outline-offset: 3px; }
-@media (min-width: 560px) { .portrait img { aspect-ratio: 2.15; } }
+
 
 </style>
 
@@ -92,7 +92,7 @@ footer { text-align: center; margin-top: 12px; }
 <body>
   <main class="player">
     <header><h1><span aria-hidden="true">🐾</span> LateDog<span class="dot">.</span></h1><span>by Pzb Play</span></header>
-    <div class="portrait"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMjUwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9Ik1hc2NvdGUgTGF0ZURvZyI+CiAgICAgICAgICAgICAgPGRlZnM+CiAgICAgICAgICAgICAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImZ1ciI+CiAgICAgICAgICAgICAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiNmZmYxY2UiLz4KICAgICAgICAgICAgICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZDk5YjU5Ii8+CiAgICAgICAgICAgICAgICA8L3JhZGlhbEdyYWRpZW50PgogICAgICAgICAgICAgIDwvZGVmcz4KICAgICAgICAgICAgICA8ZWxsaXBzZSBjeD0iMTYwIiBjeT0iMjI4IiByeD0iMTAwIiByeT0iMTIiIGZpbGw9IiMxODBiMzciIG9wYWNpdHk9Ii40Ii8+CiAgICAgICAgICAgICAgPHBhdGggZD0iTTk1IDQ1UTIwIDEyIDMwIDExMlQ4NiAxNzVMMTIwIDc1TTIyNSA0NVEzMDAgMTIgMjkwIDExMlQyMzQgMTc1TDIwMCA3NSIgZmlsbD0iIzkyNTIyZiIvPgogICAgICAgICAgICAgIDxlbGxpcHNlIGN4PSIxNjAiIGN5PSIxMjAiIHJ4PSIxMDAiIHJ5PSI5OSIgZmlsbD0idXJsKCNmdXIpIi8+CiAgICAgICAgICAgICAgPGVsbGlwc2UgY3g9IjExOSIgY3k9Ijk5IiByeD0iMjciIHJ5PSIzMiIgZmlsbD0id2hpdGUiLz4KICAgICAgICAgICAgICA8ZWxsaXBzZSBjeD0iMjAxIiBjeT0iOTkiIHJ4PSIyNyIgcnk9IjMyIiBmaWxsPSJ3aGl0ZSIvPgogICAgICAgICAgICAgIDxnIGZpbGw9IiMyNTFhMjkiPgogICAgICAgICAgICAgICAgPGNpcmNsZSBjeD0iMTI2IiBjeT0iMTA1IiByPSIxNSIvPgogICAgICAgICAgICAgICAgPGNpcmNsZSBjeD0iMTk0IiBjeT0iMTA1IiByPSIxNSIvPgogICAgICAgICAgICAgIDwvZz4KICAgICAgICAgICAgICA8ZyBmaWxsPSJ3aGl0ZSI+CiAgICAgICAgICAgICAgICA8Y2lyY2xlIGN4PSIxMzEiIGN5PSI5OSIgcj0iNSIvPgogICAgICAgICAgICAgICAgPGNpcmNsZSBjeD0iMTk5IiBjeT0iOTkiIHI9IjUiLz4KICAgICAgICAgICAgICA8L2c+CiAgICAgICAgICAgICAgPGVsbGlwc2UgY3g9IjE2MCIgY3k9IjE1NiIgcng9IjU5IiByeT0iNDMiIGZpbGw9IiNmZmYwZDciLz4KICAgICAgICAgICAgICA8cGF0aCBkPSJNMTI4IDE3NFExNjAgMjI0IDE5MiAxNzQiIGZpbGw9IiMzODIwMmMiLz4KICAgICAgICAgICAgICA8cGF0aCBkPSJNMTQ1IDE4N1ExNjAgMTc4IDE3NSAxODdWMjA3UTE2MCAyMjUgMTQ1IDIwN1oiIGZpbGw9IiNmZjcxOWMiLz4KICAgICAgICAgICAgICA8ZWxsaXBzZSBjeD0iMTYwIiBjeT0iMTQ1IiByeD0iMjQiIHJ5PSIxNiIgZmlsbD0iIzMwMjMyYyIvPgogICAgICAgICAgICA8L3N2Zz4K" alt="Mascote LateDog" width="1200" height="675"></div>
+    <div class="portrait"><img src="latedog-hero.jpg" alt="Golden retriever com expressão divertida em um fundo roxo" width="1200" height="675"></div>
     <div class="wave" aria-hidden="true"></div>
     <h2 id="situacoes-titulo">Toque para ouvir um latido</h2>
     <div class="scenarios" role="group" aria-labelledby="situacoes-titulo">

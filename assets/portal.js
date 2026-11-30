@@ -2,8 +2,6 @@
 
 const hero = document.querySelector('.hero');
 const universe = hero.querySelector('.universe');
-const motionToggle = hero.querySelector('.motion-toggle');
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const parallax = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
 let frame = null;
 let bounds;
@@ -29,7 +27,7 @@ function drawParallax() {
 }
 
 hero.addEventListener('pointermove', event => {
-  if (document.body.hasAttribute('data-motion-paused') || !parallax.matches || event.pointerType !== 'mouse') return;
+  if (!parallax.matches || event.pointerType !== 'mouse') return;
   pointerX = event.clientX;
   pointerY = event.clientY;
   if (frame === null) frame = requestAnimationFrame(drawParallax);
@@ -41,18 +39,6 @@ window.addEventListener('blur', resetParallax);
 window.addEventListener('resize', resetParallax);
 window.addEventListener('scroll', () => { bounds = null; }, { passive: true });
 
-function syncMotionToggle() {
-  motionToggle.hidden = reducedMotion.matches;
-}
-
-motionToggle.addEventListener('click', () => {
-  const paused = document.body.toggleAttribute('data-motion-paused');
-  motionToggle.setAttribute('aria-pressed', String(paused));
-  resetParallax();
-});
-
-syncMotionToggle();
-if (reducedMotion.addEventListener) reducedMotion.addEventListener('change', syncMotionToggle);
 if (parallax.addEventListener) parallax.addEventListener('change', resetParallax);
 
 if ('IntersectionObserver' in window) {
@@ -61,4 +47,29 @@ if ('IntersectionObserver' in window) {
     if (!entry.isIntersecting) resetParallax();
   });
   observer.observe(hero);
+}
+
+const playerFrame = document.querySelector('.play-frame');
+let playerObserver;
+
+function fitLateDog() {
+  playerObserver?.disconnect();
+  const page = playerFrame.contentDocument;
+  const player = page?.querySelector('.player');
+  if (!player) return;
+
+  const resize = () => {
+    const padding = parseFloat(page.defaultView.getComputedStyle(page.body).paddingBottom);
+    const height = Math.ceil(player.getBoundingClientRect().bottom + padding);
+    playerFrame.style.height = `${height}px`;
+  };
+
+  playerObserver = new ResizeObserver(resize);
+  playerObserver.observe(player);
+  resize();
+}
+
+if (playerFrame && 'ResizeObserver' in window) {
+  playerFrame.addEventListener('load', fitLateDog);
+  fitLateDog();
 }

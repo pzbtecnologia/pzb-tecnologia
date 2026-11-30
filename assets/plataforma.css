@@ -70,3 +70,29 @@ dd { margin-inline-start: 0; margin-block-start: .25rem; }
 
 .cards .commercial-direct { display: flex; }
 .module .actions { align-items: center; }
+
+/* Full-width feature sections on the home page. */
+#play { padding: 0; }
+.feature {
+  width: 100%;
+  max-width: none;
+  min-height: 100svh;
+  padding: clamp(2rem, 5vw, 4rem) clamp(1rem, 6vw, 7rem);
+}
+.feature-play { background: #141322; }
+.feature-play h2 { width: min(100%, 68rem); margin: 0 auto 1rem; }
+.play-frame { width: min(100%, 68rem); min-height: 38rem; height: 49rem; border: 0; display: block; margin-inline: auto; }
+.feature-ia { background: #101020; }
+.feature-inner { width: min(100%, 68rem); margin: auto; text-align: center; }
+.feature-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  max-height: 57svh;
+  object-fit: cover;
+  border-radius: 1rem;
+}
+.feature-contact { margin-top: 2rem; }
+.feature-contact h3 { margin-bottom: .75rem; }
+@media (max-width: 560px) { .play-frame { width: min(100%, 68rem); min-height: 38rem; height: 49rem; border: 0; display: block; margin-inline: auto; } }
