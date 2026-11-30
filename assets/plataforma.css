@@ -96,3 +96,13 @@ dd { margin-inline-start: 0; margin-block-start: .25rem; }
 .feature-contact { margin-top: 2rem; }
 .feature-contact h3 { margin-bottom: .75rem; }
 @media (max-width: 560px) { .play-frame { width: min(100%, 68rem); min-height: 38rem; height: 49rem; border: 0; display: block; margin-inline: auto; } }
+
+.solution-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2.25 / 1;
+  object-fit: cover;
+  border-radius: 16px;
+  background: #1d1930;
+}
